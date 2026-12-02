@@ -69,10 +69,11 @@ def _build_prompt(question: str, chunks: list[dict[str, Any]]) -> str:
 
 def answer(question: str, k: int = 4) -> dict[str, Any]:
     """Return an answer grounded in retrieved chunks, plus the sources used."""
-    chunks = retrieve(question, k=k)
     api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY is missing. Add it to .env.")
+
+    chunks = retrieve(question, k=k)
 
     client = anthropic.Anthropic(api_key=api_key)
     message = client.messages.create(
