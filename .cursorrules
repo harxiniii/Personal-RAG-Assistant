@@ -1,0 +1,4 @@
+Python 3.10+ project. Personal RAG assistant.
+Use ChromaDB (persistent), sentence-transformers for embeddings, Anthropic API for answers, Streamlit for UI.
+Keep code modular, with type hints and short comments.
+Load API keys from .env. Never hardcode secrets.
